@@ -1,0 +1,29 @@
+# Song-specific settings. These values come from one 4m27s live recording and are only an example:
+# listen to your own file and look at its spectrogram, then replace every timestamp. Times are in seconds.
+
+# Sections without singing: the vocal stem is lowered (not muted) there.
+duck:
+  - {gain_db: -24, fade_in: [24.0, 24.6]}                              # intro
+  - {gain_db: -18, fade_out: [115.3, 116.1], fade_in: [124.7, 125.3]}  # interlude 1
+  - {gain_db: -18, fade_out: [192.2, 193.0], fade_in: [200.1, 200.8]}  # interlude 2
+  - {gain_db: -18, fade_out: [249.2, 250.2]}                           # outro
+
+# Stage-direction estimation for the spatial mask.
+spatial:
+  main_windows: [[25.0, 115.0], [125.5, 192.0], [201.0, 240.0]]  # sections with clear music
+  tail_window: [235.0, 249.0]   # separate estimate for the ending
+  tail_blend: [236.0, 6.0]      # cross-fade to the tail estimate: start, duration
+  max_atten_db: -12.0
+
+# Targeted repairs, applied to the instrumental only with --repair.
+# These coordinates were made for the first (wrong sample rate) stems; the fixed pipeline no longer
+# needs them. Kept as an example of the format.
+repair:
+  mutes:
+    - [15.05, 15.12, 15.43, 15.50]   # fade-out start, silent start, silent end, fade-in end
+  spectral:
+    segment: [3.8, 7.3]
+    clicks: [[4.37, 4.58], [5.26, 5.36]]
+    attenuate:   # t0, t1, f_lo, f_hi, gain_db, fade_s
+      - [5.25, 6.38, 2250, 2550, -24, 0.06]
+      - [6.38, 6.95, 3200, 3600, -18, 0.08]

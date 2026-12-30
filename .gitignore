@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+
+# models and caches
+.models/
+checkpoints/
+
+# recordings and renders: never commit these
+output/
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.aac
+*.mp4
+*.mov
+*.MOV
+*.zip
+
+# per-song settings other than the example
+configs/*.yaml
+!configs/example.yaml
